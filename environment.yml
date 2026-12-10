@@ -1,0 +1,13 @@
+name: bittersweet
+channels:
+  - conda-forge/label/cf202003
+  - nodefaults
+dependencies:
+  - python=2.7
+  - rdkit=2018.09.3
+  - openbabel=2.4.1
+  - scikit-learn=0.19.1
+  - pandas=0.23.4
+  - pip
+  - pip:
+      - git+https://github.com/cosylabiiit/chemopy.git@35cdd1af51bf865dcb6285b90520586bd387be0f

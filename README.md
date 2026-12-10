@@ -30,24 +30,31 @@ Center for Computational Biology, Indraprastha Institute of Information Technolo
 Delhi), New Delhi, India
 <sup>*</sup>Corresponding Author (ganesh.bagler@gmail.com, bagler@iiitd.ac.in)
 
-## Pre-requisites for execution
-To setup a working environment to execute some or all sections of this project, you must:
+## Run the taste predictor
 
-1. Clone the project `bittersweet` - 
-	    
-	    $ git clone https://github.com/cosylabiiit/bittersweet.git
-	    $ cd bittersweet
+The predictor uses Python 2.7, and its saved models use scikit-learn 0.19.1. The environment
+below is for running `predict.py` on 64-bit Linux with Conda and Git installed.
 
-2. We use `conda` as a tool to create isolated virtual environments and since some of our packages require building binaries from their source, it is necessary to create your env from the `requirement.yml` file provided.
+```sh
+git clone https://github.com/cosylabiiit/bittersweet.git
+cd bittersweet
+conda env create -f environment.yml
+conda activate bittersweet
+mkdir -p results
+python predict.py examples/test.smi smiles results
+```
 
-	 	$ conda env create -f environment.yml
-	 	$ conda activate env 
-	 	
-3. To deactivate this environment after usage - 
-		
-		$ conda deactivate
-		
-\* Ensure that all scripts are run under a python 2.7 environment.
+Run the command from the repository root so it can find the trained models.
+The input is a headerless, comma-separated file with a molecule identifier
+and its Simplified Molecular Input Line Entry System (SMILES) string on each line.
+The predictor currently accepts only
+`smiles` as its format argument. The output directory must already exist.
+
+In `results/output.csv`, `name` is the input identifier. The `bitter_taste`
+and `sweet_taste` columns contain the two model
+predictions. `bitter_prob` and `sweet_prob` are their respective positive-class
+probabilities. For example, the first molecule in `examples/test.smi`
+is predicted sweet (`sweet_taste=True`) and not bitter (`bitter_taste=False`).
 
 ## Directory Structure
 
